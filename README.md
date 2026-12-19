@@ -94,6 +94,6 @@ Settings live in `config/lazyessentia.cfg`.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+LGPL-3.0. See [LICENSE](LICENSE).
 
 Full behaviour details, recipe tables and the list of tested machines are in [docs/DETAILS.md](docs/DETAILS.md).
