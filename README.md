@@ -13,7 +13,7 @@ Receiver on a machine pulls what it needs back out.
 
 ### Stackable Jars
 
-<img src="docs/images/jars.png" alt="Stackable jars" width="480">
+<img src="docs/images/jars.png" alt="Stackable jars">
 
 - Warded and void versions that look just like Thaumcraft's jars.
 - Stack up to 8 on top of each other (configurable) and they act as one tall jar.
@@ -23,7 +23,7 @@ Receiver on a machine pulls what it needs back out.
 
 ### Essentia Emitter
 
-<img src="docs/images/emitter.png" alt="Essentia Emitter" width="480">
+<img src="docs/images/emitter.png" alt="Essentia Emitter">
 
 - Sits on top of an alembic stack, or against any machine's essentia output.
 - Sends essentia wirelessly to jars in range, labelled jars first, the same order Thaumcraft's golems use.
@@ -32,7 +32,7 @@ Receiver on a machine pulls what it needs back out.
 
 ### Essentia Receiver
 
-<img src="docs/images/receiver.png" alt="Essentia Receiver" width="480">
+<img src="docs/images/receiver.png" alt="Essentia Receiver">
 
 - Sits on a Thaumatorium, or against any machine that takes essentia.
 - Pulls exactly what the machine asks for from jars in range.
@@ -50,11 +50,11 @@ All research is in the Alchemy tab of the Thaumonomicon.
 - **Essentia Receivers** have no recipe. Right-click a placed Emitter with a wand, without sneaking, to turn it into a
   Receiver of the same tier. It costs 10 Ordo and 10 Perditio vis. Do it again to turn it back.
 
-<img src="docs/images/wand.png" alt="An Emitter before and after a wand strike turns it into a Receiver" width="480">
+<img src="docs/images/wand.png" alt="An Emitter before and after a wand strike turns it into a Receiver">
 
 The Stackable Warded Jar and the Essentia Emitter I, as a recipe viewer shows them:
 
-<img src="docs/images/jar-recipe.png" alt="Arcane crafting recipe for the Stackable Warded Jar" width="300"> <img src="docs/images/emitter-recipe.png" alt="Infusion recipe for the Essentia Emitter I" width="300">
+<img src="docs/images/jar-recipe.png" alt="Arcane crafting recipe for the Stackable Warded Jar" width="400"> <img src="docs/images/emitter-recipe.png" alt="Infusion recipe for the Essentia Emitter I" width="400">
 
 The Thaumonomicon has the rest.
 
