@@ -1,0 +1,49 @@
+itemGroup.lazyessentia=Lazy Essentia
+
+tile.lazyessentia.stack_jar.name=Stackable Warded Jar
+tile.lazyessentia.stack_jar.void.name=Stackable Void Jar
+tooltip.lazyessentia.stack_jar.1=Stack them to act as one tall jar
+tooltip.lazyessentia.stack_jar.2=The bottom jar's label sets the aspect of the stack
+tooltip.lazyessentia.stack_jar.void.1=Place on top of a jar stack to cap it
+tooltip.lazyessentia.stack_jar.void.2=Destroys extra essentia once the whole stack is full
+
+tile.lazyessentia.essentia_emitter.1.name=Essentia Emitter I
+tile.lazyessentia.essentia_emitter.2.name=Essentia Emitter II
+tile.lazyessentia.essentia_emitter.3.name=Essentia Emitter III
+tile.lazyessentia.essentia_emitter.4.name=Essentia Emitter IV
+tile.lazyessentia.essentia_emitter.tooltip.1=Sends essentia to containers in range, labelled jars first
+tile.lazyessentia.essentia_emitter.tooltip.2=Place on top of an alembic stack or against a machine's essentia output
+tile.lazyessentia.essentia_emitter.tooltip.3=Strike a placed Emitter with a wand to turn it into a Receiver
+tile.lazyessentia.essentia_emitter.tooltip.4=A redstone signal pauses it
+
+tile.lazyessentia.essentia_receiver.1.name=Essentia Receiver I
+tile.lazyessentia.essentia_receiver.2.name=Essentia Receiver II
+tile.lazyessentia.essentia_receiver.3.name=Essentia Receiver III
+tile.lazyessentia.essentia_receiver.4.name=Essentia Receiver IV
+tile.lazyessentia.essentia_receiver.tooltip.1=Supplies a machine with essentia from containers in range
+tile.lazyessentia.essentia_receiver.tooltip.2=Place on a Thaumatorium or against a machine's essentia input
+tile.lazyessentia.essentia_receiver.tooltip.3=Its connector appears only when it is attached
+tile.lazyessentia.essentia_receiver.tooltip.4=A redstone signal pauses it
+tile.lazyessentia.essentia_receiver.tooltip.5=Strike it with a wand to turn it back into an Emitter
+
+tooltip.lazyessentia.range=Range: %d blocks
+
+tc.research_name.LE_STACKJAR=Stackable Jars
+tc.research_text.LE_STACKJAR=One tall jar from many
+lazyessentia.research_page.LE_STACKJAR.1=A wall of warded jars is tiresome to keep. By threading a thaumium tube through lid and base, jars placed one on another share their contents and act as one tall jar.<BR>The bottom jar's label sets the aspect of the whole stack, and unlabelled jars above it simply follow.<BR>A stackable void jar placed on top caps the stack. Once every jar below it is full, any more of that aspect is destroyed.
+
+tc.research_name.LE_RELAY1=Essentia Emitter and Receiver
+tc.research_text.LE_RELAY1=Essentia without tubes
+lazyessentia.research_page.LE_RELAY1.1=Tubes work, but they sprawl. An essentia mirror bound into a mnemonic matrix lets essentia leap through the air instead.<BR>The Emitter sits on top of a stack of alembics, or against a device that puts out essentia, and sends it to jars and other containers in range, labelled jars first.<BR>The Receiver sits on a thaumatorium, or against a device that draws essentia, and supplies it from containers in range. Its connector only appears once it is attached.<BR>A redstone signal on an Emitter or Receiver pauses it.<BR>A wand struck on a placed Emitter makes it a Receiver; another strike turns it back.
+
+tc.research_name.LE_RELAY2=Attuned Emitter and Receiver
+tc.research_text.LE_RELAY2=A longer reach
+lazyessentia.research_page.LE_RELAY2.1=With another mirror and some careful attunement the emitter and receiver reach farther than before. They work exactly as the lesser kind; only their reach is greater.
+
+tc.research_name.LE_RELAY3=Greater Emitter and Receiver
+tc.research_text.LE_RELAY3=Through the void
+lazyessentia.research_page.LE_RELAY3.1=Seeds of the void, set between a pair of mirrors, let essentia cross a greater gap still. These emitters and receivers reach farther again.
+
+tc.research_name.LE_RELAY4=Eldritch Emitter and Receiver
+tc.research_text.LE_RELAY4=Across the outer dark
+lazyessentia.research_page.LE_RELAY4.1=I have learned that the eldritch eye sees through space as easily as I see across a room. Bound into an emitter with void metal, a primordial pearl and the power of a nether star, it lets essentia travel farther than any lesser device can manage. Working with such things leaves its mark on the mind.

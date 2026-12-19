@@ -1,0 +1,21 @@
+{
+	"modListVersion": 2,
+	"modList": [{
+		"modid": "${modId}",
+		"name": "${modName}",
+		"description": "Essentia logistics for Thaumcraft 4 without tubes or golems. Adds stackable jars that act as one tall jar, and an Essentia Emitter and Receiver that move essentia wirelessly between machines and storage.",
+		"version": "${modVersion}",
+		"mcversion": "${minecraftVersion}",
+		"url": "",
+		"updateUrl": "",
+		"authorList": ["cyber"],
+		"credits": "Thaumcraft by Azanor",
+		"logoFile": "assets/lazyessentia/logo.png",
+		"screenshots": [],
+		"parent": "",
+		"requiredMods": ["Thaumcraft"],
+		"dependencies": ["Thaumcraft"],
+		"dependants": [],
+		"useDependencyInformation": false
+	}]
+}
