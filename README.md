@@ -2,6 +2,9 @@
 
 # Lazy Essentia
 
+[![MCVersion](https://img.shields.io/badge/Available%20for-MC%201.7%20-informational)](https://www.curseforge.com/minecraft/mc-mods/lazy-essentia) [![License](https://img.shields.io/badge/License-LGPLv3-orange.svg?style=flat-square)](LICENSE)
+---
+
 Essentia logistics for Thaumcraft 4 without tubes or golems.
 
 Jars stack into tall storage columns. An Emitter on your alembics sends essentia straight to those jars, and a
