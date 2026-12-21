@@ -13,12 +13,9 @@ import com.cyber.lazyessentia.jar.IStackJar;
 import com.cyber.lazyessentia.jar.StackRun;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import thaumcraft.api.IGoggles;
 
 /** With goggles on and sneaking, shows "total / capacity" of the looked-at run under Thaumcraft's aspect icon. */
 public class StackGogglesHandler {
-
-    private static final int HELMET_SLOT = 3;
 
     /** Matches where Thaumcraft places its icon when the block above is air. */
     private static final double SPACE_ABOVE_LIFT = 0.4D;
@@ -37,13 +34,12 @@ public class StackGogglesHandler {
 
     @SubscribeEvent
     public void onDrawBlockHighlight(DrawBlockHighlightEvent event) {
-        var target = event.target;
-        var player = event.player;
-        if (target == null || player == null || player.worldObj == null
-            || target.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK || !player.isSneaking()
-            || !wearsGoggles(player)) {
+        if (!Goggles.inspecting(event)) {
             return;
         }
+
+        var target = event.target;
+        var player = event.player;
 
         var te = player.worldObj.getTileEntity(target.blockX, target.blockY, target.blockZ);
         if (!(te instanceof IStackJar jar)) {
@@ -60,12 +56,6 @@ public class StackGogglesHandler {
         var z = target.blockZ + BLOCK_CENTRE + OUT * dir.offsetZ;
 
         drawText(text, x, y, z, target, event.partialTicks);
-    }
-
-    private static boolean wearsGoggles(EntityPlayer player) {
-        var helmet = player.inventory.armorItemInSlot(HELMET_SLOT);
-        return helmet != null && helmet.getItem() instanceof IGoggles goggles
-            && goggles.showIngamePopups(helmet, player);
     }
 
     private static void drawText(String text, double x, double y, double z, MovingObjectPosition target,

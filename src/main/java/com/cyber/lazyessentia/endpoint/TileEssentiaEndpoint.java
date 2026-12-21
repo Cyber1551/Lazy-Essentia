@@ -25,17 +25,24 @@ import thaumcraft.common.tiles.TileJarFillable;
 import thaumcraft.common.tiles.TileMirrorEssentia;
 import thaumcraft.common.tiles.TileTube;
 
-/** Base tile of the emitter and receiver: tier, stem direction, support check and the transfer trail. */
+/** Base tile of the emitter and receiver: tier, stem direction, connection check and the transfer trail. */
 public abstract class TileEssentiaEndpoint extends TileEntity {
 
-    private static final int SUPPORT_CHECK_INTERVAL = 20;
+    private static final int CONNECTION_CHECK_INTERVAL = 20;
     private static final int TRAIL_RADIUS = 32;
     private static final String TAG_FACING = "facing";
+    private static final String TAG_ATTACHED = "attached";
 
     private static final Set<String> REPORTED = Collections.synchronizedSet(new HashSet<>());
 
     protected int ticks;
     protected ForgeDirection facing = ForgeDirection.DOWN;
+
+    /** Set while asking a machine, which can call back into us; checks started meanwhile change nothing. */
+    protected boolean checking;
+
+    /** Whether the stem points at a block this endpoint works with; the client gets it from the description packet. */
+    private boolean attached;
 
     public int getTier() {
         return BlockEssentiaEndpoint.tierOf(getBlockMetadata());
@@ -64,7 +71,53 @@ public abstract class TileEssentiaEndpoint extends TileEntity {
 
     /** Whether the stem is drawn and part of the boxes. */
     public boolean showsStem() {
-        return true;
+        return attached;
+    }
+
+    /** Whether this endpoint works with the block in that direction. */
+    protected abstract boolean isValidFacing(ForgeDirection direction);
+
+    /**
+     * Server side. Turns the stem to a valid neighbour when the current one is not valid, then updates whether it is
+     * attached. Keeps everything while the block it points at is unloaded.
+     */
+    public void refreshConnection() {
+        if (worldObj == null || worldObj.isRemote || checking || !isLoaded(facing)) {
+            return;
+        }
+
+        checking = true;
+        try {
+            if (!isValidFacing(facing)) {
+                turnToValidNeighbour();
+            }
+            setAttached(isValidFacing(facing));
+        } finally {
+            checking = false;
+        }
+    }
+
+    private void turnToValidNeighbour() {
+        for (var direction : ForgeDirection.VALID_DIRECTIONS) {
+            if (isLoaded(direction) && isValidFacing(direction)) {
+                setFacing(direction);
+                return;
+            }
+        }
+    }
+
+    private boolean isLoaded(ForgeDirection direction) {
+        return worldObj.blockExists(xCoord + direction.offsetX, yCoord + direction.offsetY, zCoord + direction.offsetZ);
+    }
+
+    private void setAttached(boolean value) {
+        if (value == attached) {
+            return;
+        }
+
+        attached = value;
+        markDirty();
+        worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
     }
 
     /** The tile the stem points at, or null. */
@@ -84,15 +137,14 @@ public abstract class TileEssentiaEndpoint extends TileEntity {
         }
 
         ticks++;
-        boolean supportCheck = ticks % SUPPORT_CHECK_INTERVAL == 0;
-        if (supportCheck && BlockEssentiaEndpoint.dropIfUnsupported(worldObj, xCoord, yCoord, zCoord)) {
-            return;
+        if (ticks == 1 || ticks % CONNECTION_CHECK_INTERVAL == 0) {
+            refreshConnection();
         }
 
         serverTick();
     }
 
-    /** Called every server tick while the block is supported. */
+    /** Called every server tick, attached or not. */
     protected abstract void serverTick();
 
     /** Server side, just before the block is removed, while the tile is still in the world. */
@@ -151,12 +203,14 @@ public abstract class TileEssentiaEndpoint extends TileEntity {
     public void writeToNBT(NBTTagCompound nbt) {
         super.writeToNBT(nbt);
         nbt.setByte(TAG_FACING, (byte) facing.ordinal());
+        nbt.setBoolean(TAG_ATTACHED, attached);
     }
 
     @Override
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
         facing = readFacing(nbt);
+        attached = nbt.getBoolean(TAG_ATTACHED);
     }
 
     private static ForgeDirection readFacing(NBTTagCompound nbt) {
@@ -172,7 +226,7 @@ public abstract class TileEssentiaEndpoint extends TileEntity {
     public Packet getDescriptionPacket() {
         var tag = new NBTTagCompound();
         tag.setByte(TAG_FACING, (byte) facing.ordinal());
-        writeDescription(tag);
+        tag.setBoolean(TAG_ATTACHED, attached);
         return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 0, tag);
     }
 
@@ -180,18 +234,10 @@ public abstract class TileEssentiaEndpoint extends TileEntity {
     public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
         var tag = pkt.func_148857_g();
         facing = readFacing(tag);
-        if (tag != null) {
-            readDescription(tag);
-        }
+        attached = tag != null && tag.getBoolean(TAG_ATTACHED);
 
         if (worldObj != null) {
             worldObj.markBlockRangeForRenderUpdate(xCoord, yCoord, zCoord, xCoord, yCoord, zCoord);
         }
     }
-
-    /** Extra state synced to the client beside the facing. */
-    protected void writeDescription(NBTTagCompound tag) {}
-
-    /** Reads what {@link #writeDescription} wrote. */
-    protected void readDescription(NBTTagCompound tag) {}
 }

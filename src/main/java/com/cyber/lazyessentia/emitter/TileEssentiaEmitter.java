@@ -57,6 +57,11 @@ public class TileEssentiaEmitter extends TileEssentiaEndpoint {
     }
 
     @Override
+    protected boolean isValidFacing(ForgeDirection direction) {
+        return modeFor(worldObj, xCoord, yCoord, zCoord, direction) != EndpointRules.EmitterMode.UNSUPPORTED;
+    }
+
+    @Override
     protected void serverTick() {
         if (ticks % Config.emitterInterval == 0 && !isPowered()) {
             pass();

@@ -7,7 +7,6 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.cyber.lazyessentia.ModBlocks;
 import com.cyber.lazyessentia.endpoint.BlockEssentiaEndpoint;
-import com.cyber.lazyessentia.endpoint.EndpointRules;
 import com.cyber.lazyessentia.endpoint.Tints;
 
 import thaumcraft.common.tiles.TileAlembic;
@@ -20,16 +19,6 @@ public class BlockEssentiaEmitter extends BlockEssentiaEndpoint {
 
     public BlockEssentiaEmitter() {
         super(ModBlocks.EMITTER);
-    }
-
-    @Override
-    public boolean hasSupport(World world, int x, int y, int z) {
-        return canStandFacing(world, x, y, z, facingAt(world, x, y, z));
-    }
-
-    @Override
-    public boolean canStandFacing(World world, int x, int y, int z, ForgeDirection facing) {
-        return TileEssentiaEmitter.modeFor(world, x, y, z, facing) != EndpointRules.EmitterMode.UNSUPPORTED;
     }
 
     @Override

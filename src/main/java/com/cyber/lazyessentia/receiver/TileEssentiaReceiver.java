@@ -24,18 +24,10 @@ import thaumcraft.common.tiles.TileThaumatoriumTop;
 public class TileEssentiaReceiver extends TileEssentiaEndpoint implements IEssentiaTransport {
 
     private static final String TAG_BUFFER = "buffer";
-    /** Synced only, never saved. */
-    private static final String TAG_ATTACHED = "attached";
 
     private final TargetScanner scanner = new TargetScanner(this);
 
     private Aspect buffer;
-
-    /** Guards against a machine that asks us back while we ask it whether it connects. */
-    private boolean checkingMode;
-
-    /** Whether the stem points at a machine it can feed; the client gets it from the description packet. */
-    private boolean attached;
 
     public static EndpointRules.ReceiverMode modeFor(World world, int x, int y, int z, ForgeDirection direction) {
         if (direction == ForgeDirection.DOWN && isThaumatoriumBelow(world, x, y, z)) {
@@ -71,54 +63,23 @@ public class TileEssentiaReceiver extends TileEssentiaEndpoint implements IEssen
         return modeFor(worldObj, xCoord, yCoord, zCoord, facing);
     }
 
-    /** False while already inside this check. */
+    /** False while a check that asks the machine is already running. */
     private boolean isGenericNow() {
-        if (checkingMode) {
+        if (checking) {
             return false;
         }
 
-        checkingMode = true;
+        checking = true;
         try {
             return currentMode() == EndpointRules.ReceiverMode.GENERIC;
         } finally {
-            checkingMode = false;
+            checking = false;
         }
     }
 
     @Override
-    public boolean showsStem() {
-        return attached;
-    }
-
-    /** Server side; called through the block's {@code refreshFacing}. Syncs to clients when it changes. */
-    public void updateAttached() {
-        if (worldObj == null || worldObj.isRemote) {
-            return;
-        }
-
-        var now = computeAttached();
-        if (now != attached) {
-            attached = now;
-            markDirty();
-            worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
-        }
-    }
-
-    /** Keeps the last value while the block the stem points at is unloaded or a check is running. */
-    private boolean computeAttached() {
-        if (worldObj == null || checkingMode) {
-            return attached;
-        }
-        if (!worldObj.blockExists(xCoord + facing.offsetX, yCoord + facing.offsetY, zCoord + facing.offsetZ)) {
-            return attached;
-        }
-
-        checkingMode = true;
-        try {
-            return EndpointRules.isAttached(currentMode());
-        } finally {
-            checkingMode = false;
-        }
+    protected boolean isValidFacing(ForgeDirection direction) {
+        return EndpointRules.isAttached(modeFor(worldObj, xCoord, yCoord, zCoord, direction));
     }
 
     @Override
@@ -315,19 +276,5 @@ public class TileEssentiaReceiver extends TileEssentiaEndpoint implements IEssen
     public void readFromNBT(NBTTagCompound nbt) {
         super.readFromNBT(nbt);
         buffer = nbt.hasKey(TAG_BUFFER) ? Aspect.getAspect(nbt.getString(TAG_BUFFER)) : null;
-    }
-
-    /** Recomputed before sending so a freshly loaded receiver is drawn correctly at once. */
-    @Override
-    protected void writeDescription(NBTTagCompound tag) {
-        if (worldObj != null && !worldObj.isRemote) {
-            attached = computeAttached();
-        }
-        tag.setBoolean(TAG_ATTACHED, attached);
-    }
-
-    @Override
-    protected void readDescription(NBTTagCompound tag) {
-        attached = tag.getBoolean(TAG_ATTACHED);
     }
 }

@@ -13,8 +13,10 @@ tile.lazyessentia.essentia_emitter.3.name=Essentia Emitter III
 tile.lazyessentia.essentia_emitter.4.name=Essentia Emitter IV
 tile.lazyessentia.essentia_emitter.tooltip.1=Sends essentia to containers in range, labelled jars first
 tile.lazyessentia.essentia_emitter.tooltip.2=Place on top of an alembic stack or against a machine's essentia output
-tile.lazyessentia.essentia_emitter.tooltip.3=Strike a placed Emitter with a wand to turn it into a Receiver
-tile.lazyessentia.essentia_emitter.tooltip.4=A redstone signal pauses it
+tile.lazyessentia.essentia_emitter.tooltip.3=Its connector appears only when it is attached
+tile.lazyessentia.essentia_emitter.tooltip.4=Strike a placed Emitter with a wand to turn it into a Receiver
+tile.lazyessentia.essentia_emitter.tooltip.5=A redstone signal pauses it
+tile.lazyessentia.essentia_emitter.tooltip.6=Sneak while wearing goggles to see its range
 
 tile.lazyessentia.essentia_receiver.1.name=Essentia Receiver I
 tile.lazyessentia.essentia_receiver.2.name=Essentia Receiver II
@@ -25,6 +27,7 @@ tile.lazyessentia.essentia_receiver.tooltip.2=Place on a Thaumatorium or against
 tile.lazyessentia.essentia_receiver.tooltip.3=Its connector appears only when it is attached
 tile.lazyessentia.essentia_receiver.tooltip.4=A redstone signal pauses it
 tile.lazyessentia.essentia_receiver.tooltip.5=Strike it with a wand to turn it back into an Emitter
+tile.lazyessentia.essentia_receiver.tooltip.6=Sneak while wearing goggles to see its range
 
 tooltip.lazyessentia.range=Range: %d blocks
 
@@ -34,7 +37,7 @@ lazyessentia.research_page.LE_STACKJAR.1=A wall of warded jars is tiresome to ke
 
 tc.research_name.LE_RELAY1=Essentia Emitter and Receiver
 tc.research_text.LE_RELAY1=Essentia without tubes
-lazyessentia.research_page.LE_RELAY1.1=Tubes work, but they sprawl. An essentia mirror bound into a mnemonic matrix lets essentia leap through the air instead.<BR>The Emitter sits on top of a stack of alembics, or against a device that puts out essentia, and sends it to jars and other containers in range, labelled jars first.<BR>The Receiver sits on a thaumatorium, or against a device that draws essentia, and supplies it from containers in range. Its connector only appears once it is attached.<BR>A redstone signal on an Emitter or Receiver pauses it.<BR>A wand struck on a placed Emitter makes it a Receiver; another strike turns it back.
+lazyessentia.research_page.LE_RELAY1.1=Tubes work, but they sprawl. An essentia mirror bound into a mnemonic matrix lets essentia leap through the air instead.<BR>The Emitter sits on top of a stack of alembics, or against a device that puts out essentia, and sends it to jars and other containers in range, labelled jars first.<BR>The Receiver sits on a thaumatorium, or against a device that draws essentia, and supplies it from containers in range. Either can be placed anywhere; its connector only appears once it is attached.<BR>A redstone signal on an Emitter or Receiver pauses it.<BR>A wand struck on a placed Emitter makes it a Receiver; another strike turns it back.
 
 tc.research_name.LE_RELAY2=Attuned Emitter and Receiver
 tc.research_text.LE_RELAY2=A longer reach

@@ -33,7 +33,10 @@ public class ItemBlockEndpoint extends ItemBlock {
         return super.getUnlocalizedName(stack) + "." + (tierOf(stack) + 1);
     }
 
-    /** The stem points at the block that was clicked. */
+    /**
+     * The stem points at the clicked block when it is valid, otherwise at another valid neighbour, otherwise nowhere
+     * and the block is a plain cube.
+     */
     @Override
     public boolean placeBlockAt(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
         float hitX, float hitY, float hitZ, int metadata) {
@@ -45,9 +48,7 @@ public class ItemBlockEndpoint extends ItemBlock {
         }
 
         endpoint.setFacing(ForgeDirection.getOrientation(side).getOpposite());
-        if (!world.isRemote && field_150939_a instanceof BlockEssentiaEndpoint block) {
-            block.refreshFacing(world, x, y, z);
-        }
+        endpoint.refreshConnection();
         return true;
     }
 

@@ -30,6 +30,7 @@ Receiver on a machine pulls what it needs back out.
 
 - Sits on top of an alembic stack, or against any machine's essentia output.
 - Sends essentia wirelessly to jars in range, labelled jars first, the same order Thaumcraft's golems use.
+- Its connector only shows once it is attached to something it can drain.
 - A redstone signal pauses it.
 - Four tiers with a range of 8, 12, 16 and 20 blocks.
 
@@ -77,6 +78,9 @@ essentia connections. Recipes use only Thaumcraft and vanilla items, so modpacks
 - Machines that draw for as long as they are set up, like the Terraformer and the Aura Pylon, keep drawing from a
   Receiver. Use redstone to stop them.
 - To place an Emitter or Receiver against a machine with a GUI, sneak while placing.
+- Emitters and Receivers can be placed anywhere and never drop on their own. One with no connector is not attached to
+  anything.
+- Sneak while looking at one with Goggles of Revealing on to see an outline of its range.
 
 ## Configuration
 

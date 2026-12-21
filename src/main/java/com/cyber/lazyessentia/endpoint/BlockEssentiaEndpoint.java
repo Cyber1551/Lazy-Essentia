@@ -73,13 +73,6 @@ public abstract class BlockEssentiaEndpoint extends BlockContainer implements IW
         setBlockBounds(min, 0.0F, min, max, max, max);
     }
 
-    public abstract boolean hasSupport(World world, int x, int y, int z);
-
-    public abstract boolean canStandFacing(World world, int x, int y, int z, ForgeDirection facing);
-
-    /** Lets a placed block turn its stem before the support check. */
-    public void refreshFacing(World world, int x, int y, int z) {}
-
     public abstract int tint(int meta);
 
     /** How far the drawn stem reaches into the block it points at, to meet a base smaller than a full block. */
@@ -103,63 +96,16 @@ public abstract class BlockEssentiaEndpoint extends BlockContainer implements IW
         return true;
     }
 
-    /** Drops the endpoint as an item if it has lost its support; returns true if it was dropped. */
-    public static boolean dropIfUnsupported(World world, int x, int y, int z) {
-        if (world.isRemote || !(world.getBlock(x, y, z) instanceof BlockEssentiaEndpoint endpoint)) {
-            return false;
-        }
-
-        endpoint.refreshFacing(world, x, y, z);
-        var facing = facingAt(world, x, y, z);
-        if (!world.blockExists(x + facing.offsetX, y + facing.offsetY, z + facing.offsetZ)) {
-            // Pointing into an unloaded chunk: support is unknown, so keep it.
-            return false;
-        }
-        if (endpoint.hasSupport(world, x, y, z)) {
-            return false;
-        }
-
-        endpoint.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
-        world.setBlockToAir(x, y, z);
-        return true;
-    }
-
     public static int tierOf(int meta) {
         return Math.max(0, Math.min(TIERS - 1, meta));
     }
 
-    @Override
-    public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-        if (!super.canPlaceBlockAt(world, x, y, z)) {
-            return false;
-        }
-
-        for (var direction : ForgeDirection.VALID_DIRECTIONS) {
-            if (canStandFacing(world, x, y, z, direction)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /** The stem points at the block that was clicked. */
-    @Override
-    public boolean canPlaceBlockOnSide(World world, int x, int y, int z, int side) {
-        var facing = ForgeDirection.getOrientation(side).getOpposite();
-        if (facing == ForgeDirection.UNKNOWN) {
-            return canPlaceBlockAt(world, x, y, z);
-        }
-        return super.canPlaceBlockAt(world, x, y, z) && canStandFacing(world, x, y, z, facing);
-    }
-
-    @Override
-    public boolean canBlockStay(World world, int x, int y, int z) {
-        return hasSupport(world, x, y, z);
-    }
-
+    /** Never drops on its own; the stem follows what is next to it. */
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
-        dropIfUnsupported(world, x, y, z);
+        if (!world.isRemote && world.getTileEntity(x, y, z) instanceof TileEssentiaEndpoint endpoint) {
+            endpoint.refreshConnection();
+        }
     }
 
     @Override
@@ -224,13 +170,17 @@ public abstract class BlockEssentiaEndpoint extends BlockContainer implements IW
         return ThaumcraftApiHelper.consumeVisFromWandCrafting(wand, player, cost, doit);
     }
 
-    /** Server side. setBlock runs breakBlock with the old tile in place, so held essentia is handled as on a break. */
+    /**
+     * Server side. setBlock runs breakBlock with the old tile in place, so held essentia is handled as on a break. The
+     * new block keeps the stem direction and then checks what it can attach to.
+     */
     private static void convert(World world, int x, int y, int z, Block other) {
         var meta = world.getBlockMetadata(x, y, z);
         var facing = facingAt(world, x, y, z);
         world.setBlock(x, y, z, other, meta, NOTIFY_AND_SYNC);
         if (world.getTileEntity(x, y, z) instanceof TileEssentiaEndpoint endpoint) {
             endpoint.setFacing(facing);
+            endpoint.refreshConnection();
         }
         world.markBlockForUpdate(x, y, z);
 
@@ -238,8 +188,6 @@ public abstract class BlockEssentiaEndpoint extends BlockContainer implements IW
         var sparkle = new PacketFXBlockSparkle(x, y, z, DEFAULT_SPARKLE);
         var around = new NetworkRegistry.TargetPoint(world.provider.dimensionId, x, y, z, SPARKLE_RADIUS);
         PacketHandler.INSTANCE.sendToAllAround(sparkle, around);
-
-        dropIfUnsupported(world, x, y, z);
     }
 
     private static AxisAlignedBB box(IBlockAccess world, int x, int y, int z) {

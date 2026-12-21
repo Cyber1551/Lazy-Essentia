@@ -6,6 +6,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.cyber.lazyessentia.client.EndpointBlockRenderer;
 import com.cyber.lazyessentia.client.EssentiaStreamHandler;
+import com.cyber.lazyessentia.client.RangeOutlineHandler;
 import com.cyber.lazyessentia.client.StackGogglesHandler;
 import com.cyber.lazyessentia.client.StackHighlightHandler;
 import com.cyber.lazyessentia.client.StackJarItemRenderer;
@@ -44,5 +45,6 @@ public class ClientProxy extends CommonProxy {
         FMLCommonHandler.instance().bus().register(new EssentiaStreamHandler());
         MinecraftForge.EVENT_BUS.register(new StackHighlightHandler());
         MinecraftForge.EVENT_BUS.register(new StackGogglesHandler());
+        MinecraftForge.EVENT_BUS.register(new RangeOutlineHandler());
     }
 }
