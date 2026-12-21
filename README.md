@@ -72,14 +72,13 @@ essentia connections. Recipes use only Thaumcraft and vanilla items, so modpacks
 
 - Machines that accept any aspect, such as the Centrifuge, the Essentia Crystallizer and the Essentia Dynamo, are not
   fed by a Receiver.
-- An Emitter never attaches to tubes or jars.
+- Emitters and Receivers never attach to tubes, jars, essentia reservoirs, essentia mirrors or each other. They only move essentia to and from those through the air.
 - Clicking an alembic with a stackable jar in hand does not fill the jar. Use a phial, a tube or an Emitter.
 - A Receiver can take up to 5 seconds to notice a jar that was just placed or filled.
 - Machines that draw for as long as they are set up, like the Terraformer and the Aura Pylon, keep drawing from a
   Receiver. Use redstone to stop them.
 - To place an Emitter or Receiver against a machine with a GUI, sneak while placing.
-- Emitters and Receivers can be placed anywhere and never drop on their own. One with no connector is not attached to
-  anything.
+- Emitters and Receivers can be placed anywhere and never drop on their own.
 - Sneak while looking at one with Goggles of Revealing on to see an outline of its range.
 
 ## Configuration
