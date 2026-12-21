@@ -70,8 +70,7 @@ essentia connections. Recipes use only Thaumcraft and vanilla items, so modpacks
 
 ## Good to know
 
-- Machines that accept any aspect, such as the Centrifuge, the Essentia Crystallizer and the Essentia Dynamo, are not
-  fed by a Receiver.
+- Machines that can accept any aspect infinitely, such as the Centrifuge, the Essentia Crystallizer and the Essentia Dynamo, are not fed by a Receiver.
 - Emitters and Receivers never attach to tubes, jars, essentia reservoirs, essentia mirrors or each other. They only move essentia to and from those through the air.
 - Clicking an alembic with a stackable jar in hand does not fill the jar. Use a phial, a tube or an Emitter.
 - A Receiver can take up to 5 seconds to notice a jar that was just placed or filled.
